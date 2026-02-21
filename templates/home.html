@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card shadow text-center">
+<div class="card-body">
+<h3>{{total}}</h3>
+<p>Total Students</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow text-center bg-success text-white">
+<div class="card-body">
+<h3>{{active}}</h3>
+<p>Active Students</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow text-center bg-danger text-white">
+<div class="card-body">
+<h3>{{inactive}}</h3>
+<p>Inactive Students</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow text-center bg-warning">
+<div class="card-body">
+<h3>{{ach}}</h3>
+<p>Total Achievements</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<a href="/students/" class="btn btn-primary mt-4">View Students</a>
+
+{% endblock %}

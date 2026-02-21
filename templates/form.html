@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-header text-white" style="background: linear-gradient(45deg,#4e73df,#1cc88a);">
+
+<h4 class="mb-0">📝 {{title}}</h4>
+</div>
+
+<div class="card-body p-4">
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="row">
+
+{% for field in form %}
+<div class="col-md-6 mb-3">
+<label class="form-label fw-bold">{{ field.label }}</label>
+{{ field }}
+<div class="text-danger small">{{ field.errors }}</div>
+</div>
+{% endfor %}
+
+</div>
+
+<button class="btn btn-success w-100 mt-3 py-2">
+💾 Save Record
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+{% endblock %}

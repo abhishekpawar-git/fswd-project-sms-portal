@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>{{s.name}}</h3>
+
+<a href="/ach/add/" class="btn btn-primary">Add Achievement</a>
+
+<table class="table mt-3">
+<tr><th>Title</th><th>Status</th><th>Action</th></tr>
+
+{% for a in ach %}
+<tr>
+<td>{{a.title}}</td>
+<td>{{a.status}}</td>
+<td>
+<a href="/ach/status/{{a.id}}/Approved" class="btn btn-success btn-sm">Approve</a>
+<a href="/ach/status/{{a.id}}/Rejected" class="btn btn-danger btn-sm">Reject</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
